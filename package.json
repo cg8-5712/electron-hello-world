@@ -28,8 +28,11 @@
     "@electron-forge/plugin-vite": "^7.10.2",
     "@electron/fuses": "^1.0.0",
     "@types/electron-squirrel-startup": "^1.0.2",
+    "@types/react": "^19.2.7",
+    "@types/react-dom": "^19.2.3",
     "@typescript-eslint/eslint-plugin": "^5.0.0",
     "@typescript-eslint/parser": "^5.0.0",
+    "@vitejs/plugin-react": "^5.1.2",
     "electron": "39.2.7",
     "eslint": "^8.0.1",
     "eslint-plugin-import": "^2.25.0",
@@ -37,6 +40,9 @@
     "vite": "^5.0.12"
   },
   "dependencies": {
-    "electron-squirrel-startup": "^1.0.1"
+    "electron-squirrel-startup": "^1.0.1",
+    "react": "^19.2.3",
+    "react-dom": "^19.2.3",
+    "react-router-dom": "^7.11.0"
   }
 }
