@@ -1,11 +1,27 @@
-import { app, BrowserWindow } from 'electron';
+import { app, BrowserWindow, ipcMain } from 'electron';
 import path from 'node:path';
+import * as os from 'os';
 import started from 'electron-squirrel-startup';
 
 // Handle creating/removing shortcuts on Windows when installing/uninstalling.
 if (started) {
   app.quit();
 }
+
+// IPC handler for system info
+ipcMain.handle('get-system-info', () => {
+  return {
+    platform: os.platform(),
+    arch: os.arch(),
+    nodeVersion: process.versions.node,
+    chromeVersion: process.versions.chrome,
+    electronVersion: process.versions.electron,
+    cpuCores: os.cpus().length,
+    totalMemory: `${(os.totalmem() / 1024 / 1024 / 1024).toFixed(2)} GB`,
+    freeMemory: `${(os.freemem() / 1024 / 1024 / 1024).toFixed(2)} GB`,
+    uptime: `${(os.uptime() / 3600).toFixed(2)} hours`,
+  };
+});
 
 const createWindow = () => {
   // Create the browser window.
